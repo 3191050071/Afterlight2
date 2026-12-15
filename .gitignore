@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+/preview/
+/assets/cargo/materials/pipeline-meta.json
+/dist/*
+!/dist/余光站-倒影-离线版.zip
+!/dist/余光站Ⅱ-离线试玩版.zip
+.DS_Store
+Thumbs.db

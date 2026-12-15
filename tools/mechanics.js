@@ -1,0 +1,45 @@
+const {Stage}=require('../src/sim.js');
+const assert=require('node:assert/strict');
+const run=(s,n,d=0,j=false)=>{for(let i=0;i<n;i++)s.step(d,j&&!i)};
+let s=new Stage(0);
+run(s,900);assert.equal(s.cache.length,0);
+s.act('phase',[348,189]);run(s,4);assert.equal(s.open,-1);
+run(s,28);assert(s.seams[0][3]<225);
+s.act('phase');run(s,24);assert(s.seams[0][3]>360);
+run(s,60,1);assert(s.used(0));
+s.act('phase',[354,157]);run(s,25);
+assert(s.seams[0][3]>360);
+s=new Stage(1);s.act('phase',[0,380]);run(s,25);
+assert.equal(s.open,0);s.act('phase',[930,380]);run(s,24);assert.equal(s.open,1);
+s=new Stage(5);
+s.act('phase');run(s,70);assert.equal(s.open,-1,'cargo must stop phase shot');
+assert.equal(s.b.x,178,'stationary box');
+run(s,70,1);assert(s.b.onBelt);
+let v=s.b.vx; s.act('gravity');run(s,3);assert(s.b.free);
+run(s,29);assert.equal(s.b.vx,v);
+run(s,55);assert.equal(s.b.vx,0,'closed wall must stop floating cargo');
+s=new Stage(6);
+let x=s.lights[0].x;run(s,60);assert.equal(s.lights[0].x,x);
+run(s,25,1);s.act('record');const mark=s.snapshot();
+run(s,35,1);assert(s.lights[0].x<x-70);s.act('record');assert.deepEqual(s.snapshot(),mark);
+s=new Stage(7);const left=s.lights[0].x;run(s,234);
+assert(s.lights[0].x>left+300);
+s.act('record');let saved=s.snapshot();run(s,41);s.act('record');assert.deepEqual(s.snapshot(),saved);
+run(s,41+s.hold+1);assert(!s.ghost);s.reset();assert(s.ghost);assert.deepEqual(s.snapshot(),saved);
+s=new Stage(8);s.act('phase',[347,87]);run(s,60);
+assert.equal(s.open,0);assert(!s.lit,'a high opening must not clear the low beam');
+s.act('phase',[346,176]);run(s,60);assert(s.lit,'beam must cross real opening');
+s=new Stage(3);
+s.act('gravity',[360,52]);run(s,38);assert(!s.b.free,'a near miss is not a hit');
+s=new Stage(0);run(s,28,1);s.act('phase');run(s,2);s.act('record');
+const snap=s.snapshot();run(s,40);
+assert.equal(s.open,0);s.act('record');assert.deepEqual(s.snapshot(),snap);
+run(s,40);assert.equal(s.open,0);
+for(let rank=0;rank<4;rank++){
+  s=new Stage(0,()=>{},rank);
+  assert.equal(s.cap,480+rank*120);assert.equal(s.hold,360+rank*120);
+  s.act('record');run(s,s.cap-1);assert(s.recording);
+  run(s,1);assert(!s.recording&&s.ghost);
+  run(s,s.cap+s.hold+1);assert(!s.ghost)
+}
+console.log('PASS impact, obstruction, occupied seam, continuous belt, inertia, projected light, full-state rewind, 4 timing tiers.');

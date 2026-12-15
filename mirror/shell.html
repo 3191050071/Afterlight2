@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121b20">
+<title>余光站 · 倒影</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zm0 4h6m-3-4v-6m-2-2 2 2 2-2"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 2v20m4.5-15v10M21 9v6"/></symbol>
+<symbol id="fx" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zm14 1 5 5m-5 0 5-5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.2" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1 0 6M2.5 3.5v6h6"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<main id="app">
+<header>
+<div class="brand">
+<svg id="logo" viewBox="0 0 52 44" aria-hidden="true">
+<path fill="#ff8842" d="M4 23a22 22 0 0 1 44 0h-7a15 15 0 0 0-30 0z"/>
+<circle cx="26" cy="19" r="8" fill="#ffe09b"/>
+<path fill="#81e2ca" d="M0 26h52v3H0zm7 6h17v3H7zm21 0h18v3H28zM15 38h22v3H15z"/>
+</svg>
+<h1>余光站<span>·</span>倒影</h1>
+</div>
+<div id="heading">
+<div class="title"><b id="num"></b><h2 id="roomname"></h2></div>
+<p id="goal"></p>
+</div>
+<nav aria-label="游戏菜单">
+<button data-menu="map" title="站区图 · Tab"><svg><use href="#map"/></svg>站区图</button>
+<button data-menu="hint" title="提示及演示 · H"><svg><use href="#help"/></svg>提示<kbd>H</kbd></button>
+<button data-menu="sound" aria-label="音频模式 · M" class="icon"><svg><use href="#music"/></svg></button>
+<button data-menu="full" class="icon" aria-label="切换全屏" title="全屏 · V"><svg><use href="#full"/></svg></button>
+<button data-menu="pause" class="icon" aria-label="暂停" title="暂停 · Esc"><svg><use href="#pause"/></svg></button>
+</nav>
+</header>
+<section id="shell">
+<div id="stage">
+<canvas id="world" width="2240" height="1200" aria-label="平台解谜，操作橙色机器人前往出口"></canvas>
+<div id="toast" role="status"></div>
+<div id="film" hidden>路线演示<button data-menu="return">回到现场　Esc</button></div>
+</div>
+<div class="instruments">
+<button id="clock" data-key="KeyF" aria-keyshortcuts="Enter F" title="按回车或 F 录制，再按一次回溯">
+<kbd>回车 / F</kbd><svg aria-hidden="true"><use href="#replay"/></svg>
+<span><strong id="clocktitle">开始录制</strong><small id="clockstate">再按一次回溯</small></span>
+</button>
+<canvas id="timebar" width="1680" height="144" role="img" aria-label="回声时间线" title="细线表示停留，中段表示移动，粗线表示腾空"></canvas>
+<div id="counter">
+<div class="time"><b id="secs">0.00</b><span id="limit"></span></div>
+<div class="count">回声 <strong id="filled"></strong><span id="spools" aria-hidden="true"></span></div>
+</div>
+</div>
+</section>
+<footer>
+<div class="walk">
+<button data-key="ArrowLeft" aria-label="向左，A 或左箭头" title="向左 · A / ←"><kbd>←</kbd></button>
+<button data-key="ArrowRight" aria-label="向右，D 或右箭头" title="向右 · D / →"><kbd>→</kbd><span>移动</span></button>
+</div>
+<button data-key="Space" title="跳跃 · 空格 / W / ↑"><kbd>空格</kbd><span>跳跃</span></button>
+<button data-key="ShiftLeft"><kbd>Shift</kbd><span>慢放</span></button>
+<div class="stretch"></div>
+<button data-key="KeyQ"><kbd>Q</kbd><span>重播</span></button>
+<button data-key="KeyZ"><kbd>Z</kbd><span>撤销</span></button>
+<button data-key="KeyT"><kbd>T</kbd><span>重来</span></button>
+</footer>
+<div id="overlay" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></article></div>
+</main>
+<script>/*SCRIPTS*/</script></body></html>

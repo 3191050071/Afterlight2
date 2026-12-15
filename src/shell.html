@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#131b20">
+<title>余光站 Ⅱ · Afterlight Station</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zm0 4h6m-3-4v-6m-2-2 2 2 2-2"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 2v20m4.5-15v10M21 9v6"/></symbol>
+<symbol id="fx" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zm14 1 5 5m-5 0 5-5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.2" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><path d="M3.5 10a9 9 0 1 1 .9 7M2.5 4.5v6h6m4-4v6l3.5 2.5"/></symbol>
+<symbol id="phase" viewBox="0 0 24 24"><circle cx="14" cy="12" r="5.5"/><path d="M2 9h4m-5 3h4m-3 3h4M20 3h2v18h-2"/></symbol>
+<symbol id="capture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><circle cx="12" cy="12" r="5" stroke="none" fill="currentColor"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path fill="currentColor" stroke="none" d="M9 6.8 17 12l-8 5.2Z"/></symbol>
+<symbol id="channel" viewBox="0 0 24 24"><path d="M7 3H4v18h3M17 3h3v18h-3M2 12h14m-4-4 4 4-4 4"/></symbol>
+<symbol id="belt" viewBox="0 0 24 24"><path d="M4 5h16l-3-3m3 3-3 3M6 12h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8Z"/><path d="M6 16h.1m5.9 0h.1m5.9 0h.1" stroke-width="3"/></symbol>
+<symbol id="grav" viewBox="0 0 24 24"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9zM4 6.5l8 4.5 8-4.5M12 11v9M2 22h4m12 0h4"/></symbol>
+<symbol id="light" viewBox="0 0 24 24"><path d="m12 3 10 17H2zM1 10h7l13 3M8 10l14-4M8 10l14 7"/></symbol>
+<symbol id="mote" viewBox="0 0 24 24"><path d="m12 1 8 11-8 11-8-11z" fill="#ffbb41" stroke="#ffcb62"/><path d="M12 4v15L6 12Z" stroke="none" fill="#fff1ae"/></symbol>
+</defs></svg>
+<main id="app">
+<header>
+<div class="brand"><svg id="logo" viewBox="0 0 52 40" aria-hidden="true"><path fill="#ff813b" d="M4 25a22 22 0 0 1 44 0h-7a15 15 0 0 0-30 0z"/><path d="M0 28h52v4H0zm9 7h34v3H9z" fill="#ff813b"/><circle cx="26" cy="22" r="8" fill="#ffe5a8"/></svg>
+<h1>余光站 Ⅱ</h1><span class="eng">AFTERLIGHT</span></div>
+<nav>
+<button data-menu="map" title="站区图 · Tab"><svg><use href="#map"/></svg>站区图</button>
+<button data-menu="hint" title="提示及演示 · H"><svg><use href="#help"/></svg>提示</button>
+<button data-menu="sound" aria-label="音频模式" class="icon"><svg><use href="#music"/></svg></button>
+<button data-menu="full" class="icon" aria-label="切换全屏" title="全屏 · V"><svg><use href="#full"/></svg></button>
+<button data-menu="pause" class="icon" aria-label="暂停" title="暂停 · Esc"><svg><use href="#pause"/></svg></button>
+</nav>
+</header>
+<section id="shell">
+<div id="stage">
+<canvas id="world" width="2240" height="1000" aria-label="侧视平台解谜，操作橙色机器人前往橙色出口"></canvas>
+<div id="heading"><div class="title"><b id="num"></b><h2 id="roomname"></h2></div><p id="goal"></p></div>
+<button id="collection" data-menu="log" title="每枚晶片都能延长录制和回声停留时间"><svg><use href="#mote"/></svg><span id="gems">0 / 3</span></button>
+<div id="toast" role="status"></div>
+<div id="film" hidden>路线演示<button data-menu="return">回到现场　Esc</button></div>
+</div>
+<div class="instruments">
+<button class="power clock" data-key="KeyF" title="按 F 从当前位置开始录制，再按一次回到录制点">
+<svg><use id="timeicon" href="#time"/></svg><div><strong id="clocktitle">时光回溯</strong><small id="clockstate">开始录制 · 再按回溯</small></div>
+<kbd>F</kbd>
+<div class="meter"><span id="secondsLabel">可录</span><b id="secs"></b><span id="reserve"></span><i><em></em></i></div>
+</button>
+<button class="power blue" data-key="KeyE" title="E 朝前发射相位球，或用左键瞄准发射。命中薄墙才能贯穿。">
+<svg><use href="#phase"/></svg><div><strong>相位球</strong><small><span class="mouse">左键瞄准发射</span><span class="touch">拖动瞄准</span></small></div><kbd>E</kbd></button>
+<button class="power violet" data-key="KeyG" title="G 朝前发射重力弹，或用右键瞄准发射。接触货箱时可直接切换。">
+<svg><use href="#grav"/></svg><div><strong>重力枪</strong><small><span class="mouse">右键瞄准发射</span><span class="touch">拖动瞄准</span></small></div><kbd>G</kbd></button>
+<div id="environment" role="status"><svg><use id="readout" href="#channel"/></svg><div><strong id="envTitle"></strong><small id="envState"></small></div></div>
+</div></section>
+<footer>
+<button data-key="ArrowLeft" aria-label="向左"><kbd>←</kbd></button>
+<button data-key="ArrowRight"><kbd>→</kbd>移动</button>
+<button data-key="Space"><kbd>空格</kbd>跳跃</button>
+<button data-key="ArrowDown"><kbd>↓</kbd>落下</button>
+<button data-key="ShiftLeft"><kbd>Shift</kbd>慢放</button>
+<div class="stretch"></div>
+<button data-key="KeyZ"><kbd>Z</kbd>撤销回声</button>
+<button data-key="KeyQ"><kbd>Q</kbd>重试本轮</button>
+<button data-key="KeyT"><kbd>T</kbd>从头重来</button>
+</footer>
+<div id="overlay" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></article></div>
+</main>
+<script>/*SCRIPTS*/</script></body></html>
